@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>mark.sobolev@cscs.ch</email>
+		<name>Mark Sobolev</name>
+	</maintainer>
+	<longdescription lang="en">
+		OpenShell desktop drivers: the Docker, Podman and VM compute
+		driver suites for the OpenShell gateway, and the openshelld
+		umbrella daemon. The gateway (app-misc/openshell) launches the
+		driver binaries by name from /usr/libexec/openshell, its
+		packaged search path.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/ai-openshell/desktop/issues</bugs-to>
+		<doc>https://docs.nvidia.com/openshell/</doc>
+		<remote-id type="github">ai-openshell/desktop</remote-id>
+	</upstream>
+</pkgmetadata>
