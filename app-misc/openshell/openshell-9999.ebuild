@@ -3,13 +3,13 @@
 
 EAPI=8
 
-EGIT_REPO_URI="https://github.com/NVIDIA/OpenShell.git"
-RUST_MIN_VER="1.94.0"
+EGIT_REPO_URI="https://github.com/ai-openshell/openshell.git"
+RUST_MIN_VER="1.95.0"
 
 inherit cargo git-r3 shell-completion
 
 DESCRIPTION="Safe, private runtime for autonomous AI agents"
-HOMEPAGE="https://docs.nvidia.com/openshell/ https://github.com/NVIDIA/OpenShell"
+HOMEPAGE="https://docs.nvidia.com/openshell/ https://github.com/ai-openshell/openshell"
 
 # Live: dependent-crate licenses resolve at build time via
 # cargo_live_src_unpack (Apache-2.0 upstream).

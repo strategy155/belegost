@@ -19,6 +19,6 @@
 	<upstream>
 		<bugs-to>https://github.com/NVIDIA/OpenShell/issues</bugs-to>
 		<doc>https://docs.nvidia.com/openshell/latest/</doc>
-		<remote-id type="github">NVIDIA/OpenShell</remote-id>
+		<remote-id type="github">ai-openshell/openshell</remote-id>
 	</upstream>
 </pkgmetadata>
