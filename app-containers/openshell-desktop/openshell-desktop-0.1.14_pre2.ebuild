@@ -3,15 +3,16 @@
 
 EAPI=8
 
-# Snapshot cut of ai-openshell/desktop main, pinned at the MAINTAINERS
-# merge (upstream ships no tags yet; date-version per the devmanual
-# "Snapshots and live ebuilds" scheme).
-OPENSHELL_DESKTOP_COMMIT="56684a936a224100cff718f78355bdcebc7f291b"
+# First desktop tag. Build-pins core v0.1.14-pre.2 (flake.lock,
+# Cargo.lock rev a1efbb38); the launch protocol (driver-sdk,
+# driver-launch) is unchanged between core v0.1.13 and v0.1.14-pre.2,
+# so the drivers pair with both gateways.
+OPENSHELL_DESKTOP_TAG="v0.1.14-pre.2"
 RUST_MIN_VER="1.94.0"
 
-# Deps vendored at cut time, including the 16 core crates git-pinned
-# at rev 238e7ad (menegroth workflow, cf. openshell-0.1.7 for the
-# same flow); regenerate: CARGO_HOME=<writable> cargo vendor --locked.
+# Deps vendored at the tag, including the core crates git-pinned at
+# a1efbb38 (menegroth workflow, cf. openshell-0.1.7 for the same
+# flow); regenerate: CARGO_HOME=<writable> cargo vendor --locked.
 CRATES=""
 
 inherit cargo
@@ -20,10 +21,10 @@ DESCRIPTION="OpenShell desktop drivers"
 HOMEPAGE="https://github.com/ai-openshell/desktop https://docs.nvidia.com/openshell/"
 
 SRC_URI="
-	https://github.com/ai-openshell/desktop/archive/${OPENSHELL_DESKTOP_COMMIT}.tar.gz -> ${P}.tar.gz
+	https://github.com/ai-openshell/desktop/archive/${OPENSHELL_DESKTOP_TAG}.tar.gz -> ${P}.tar.gz
 	https://github.com/strategy155/menegroth/releases/download/${PN}-${PV}/${PN}-${PV}-crates.tar.xz
 "
-S="${WORKDIR}/desktop-${OPENSHELL_DESKTOP_COMMIT}"
+S="${WORKDIR}/desktop-${OPENSHELL_DESKTOP_TAG#v}"
 
 # Apache-2.0 upstream; the vendored tree adds its own tokens.
 LICENSE="Apache-2.0"
@@ -37,8 +38,8 @@ DEPEND="sci-mathematics/z3:="
 BDEPEND="dev-libs/protobuf[protoc(+)] dev-build/cmake virtual/pkgconfig"
 
 # rustc does not consume *FLAGS from make.conf (bugs 796887, 913908);
-# scoped to openshelld plus the four gateway-launched driver binaries.
-QA_FLAGS_IGNORED="usr/bin/openshelld usr/libexec/openshell/openshell-driver-docker usr/libexec/openshell/openshell-driver-podman usr/libexec/openshell/openshell-driver-vm usr/libexec/openshell/openshell-vm-init"
+# scoped to openshelld plus the three gateway-launched driver binaries.
+QA_FLAGS_IGNORED="usr/bin/openshelld usr/libexec/openshell/openshell-driver-docker usr/libexec/openshell/openshell-driver-podman usr/libexec/openshell/openshell-driver-vm"
 
 # The driver e2e suites drive live docker/podman daemons.
 RESTRICT="test"
@@ -68,5 +69,4 @@ src_install() {
 	mv "${ED}"/usr/bin/openshell-driver-docker "${ED}"/usr/libexec/openshell/ || die
 	mv "${ED}"/usr/bin/openshell-driver-podman "${ED}"/usr/libexec/openshell/ || die
 	mv "${ED}"/usr/bin/openshell-driver-vm "${ED}"/usr/libexec/openshell/ || die
-	mv "${ED}"/usr/bin/openshell-vm-init "${ED}"/usr/libexec/openshell/ || die
 }

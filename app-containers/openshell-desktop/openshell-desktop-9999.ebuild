@@ -25,8 +25,8 @@ DEPEND="sci-mathematics/z3:="
 BDEPEND="dev-libs/protobuf[protoc(+)] dev-build/cmake virtual/pkgconfig"
 
 # rustc does not consume *FLAGS from make.conf (bugs 796887, 913908);
-# scoped to openshelld plus the four gateway-launched driver binaries.
-QA_FLAGS_IGNORED="usr/bin/openshelld usr/libexec/openshell/openshell-driver-docker usr/libexec/openshell/openshell-driver-podman usr/libexec/openshell/openshell-driver-vm usr/libexec/openshell/openshell-vm-init"
+# scoped to openshelld plus the three gateway-launched driver binaries.
+QA_FLAGS_IGNORED="usr/bin/openshelld usr/libexec/openshell/openshell-driver-docker usr/libexec/openshell/openshell-driver-podman usr/libexec/openshell/openshell-driver-vm"
 
 # The driver e2e suites drive live docker/podman daemons.
 RESTRICT="test"
@@ -61,5 +61,4 @@ src_install() {
 	mv "${ED}"/usr/bin/openshell-driver-docker "${ED}"/usr/libexec/openshell/ || die
 	mv "${ED}"/usr/bin/openshell-driver-podman "${ED}"/usr/libexec/openshell/ || die
 	mv "${ED}"/usr/bin/openshell-driver-vm "${ED}"/usr/libexec/openshell/ || die
-	mv "${ED}"/usr/bin/openshell-vm-init "${ED}"/usr/libexec/openshell/ || die
 }
