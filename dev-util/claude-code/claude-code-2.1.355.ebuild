@@ -11,9 +11,10 @@ HOMEPAGE="https://claude.com/product/claude-code"
 #             downloads a manifest of files for that version, and
 #             downloads a single binary claude executable matching.
 GCS_BUCKET="https://downloads.claude.ai/claude-code-releases"
-# parf overlay: this host is amd64/glibc, so we carry only that one prebuilt
-# binary instead of upstream's amd64+arm64 x glibc+musl matrix (~710 MB of
-# distfiles we would never run). Restore the dropped branches to match ::gentoo.
+# belegost: this host is amd64/glibc, so we carry only that one prebuilt
+# binary. ::gentoo also lists amd64 musl and arm64 glibc and musl, each about
+# as big, and "ebuild manifest" would fetch them all. Restore those branches
+# to match ::gentoo.
 SRC_URI="
 	amd64? (
 		elibc_glibc? ( ${GCS_BUCKET}/${PV}/linux-x64/claude -> claude-amd64-glibc-${PV} )
