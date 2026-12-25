@@ -10,10 +10,54 @@ EAPI=8
 OPENSHELL_DESKTOP_TAG="v0.1.14-pre.2"
 RUST_MIN_VER="1.94.0"
 
-# Deps vendored at the tag, including the core crates git-pinned at
-# a1efbb38 (menegroth workflow, cf. openshell-0.1.7 for the same
-# flow); regenerate: CARGO_HOME=<writable> cargo vendor --locked.
+# crates.io deps vendored at the tag (menegroth workflow, cf.
+# openshell-0.1.7 and zed/gentoo-crate-dist for the same flow);
+# regenerate: CARGO_HOME=<writable> cargo vendor --locked.
 CRATES=""
+
+# Core platform crates the tag's Cargo.lock resolves from the git
+# source (32-crate closure); regenerate per bump with pycargoebuild
+# (cf. app-editors/zed).
+OPENSHELL_CORE_COMMIT="a1efbb3839b857683b4602704b532e02757537a5"
+OPENSHELL_CORE_CRATES=(
+	openshell-binary-identity
+	openshell-bootstrap
+	openshell-core
+	openshell-credential-issuer
+	openshell-crypto
+	openshell-driver-db-credstore
+	openshell-driver-kubernetes-secrets
+	openshell-driver-launch
+	openshell-driver-sdk
+	openshell-driver-vault
+	openshell-extension-core
+	openshell-gateway-interceptors
+	openshell-isolation-interface
+	openshell-ocsf
+	openshell-otel
+	openshell-otel-test-support
+	openshell-policy
+	openshell-policy-runtime-interface
+	openshell-policy-schema
+	openshell-prover
+	openshell-providers
+	openshell-sandbox-backend
+	openshell-server
+	openshell-spiffe
+	openshell-spire
+	openshell-supervisor
+	openshell-supervisor-control
+	openshell-supervisor-middleware
+	openshell-supervisor-middleware-builtins
+	openshell-supervisor-network
+	openshell-supervisor-process
+	openshell-vfio
+)
+
+declare -A GIT_CRATES=()
+for crate in "${OPENSHELL_CORE_CRATES[@]}"; do
+	GIT_CRATES[${crate}]="https://github.com/ai-openshell/openshell;${OPENSHELL_CORE_COMMIT};openshell-%commit%/crates/${crate}"
+done
 
 inherit cargo
 
@@ -23,6 +67,7 @@ HOMEPAGE="https://github.com/ai-openshell/desktop https://docs.nvidia.com/opensh
 SRC_URI="
 	https://github.com/ai-openshell/desktop/archive/${OPENSHELL_DESKTOP_TAG}.tar.gz -> ${P}.tar.gz
 	https://github.com/strategy155/menegroth/releases/download/${PN}-${PV}/${PN}-${PV}-crates.tar.xz
+	${CARGO_CRATE_URIS}
 "
 S="${WORKDIR}/desktop-${OPENSHELL_DESKTOP_TAG#v}"
 
