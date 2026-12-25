@@ -94,11 +94,6 @@ pkg_setup() {
 	rust_pkg_setup
 }
 
-src_configure() {
-	# Frozen parameter is needed due to the git cloning.
-	cargo_src_configure --frozen
-}
-
 src_install() {
 	# path magic is due the way how cargo acts with the workspaces.
 	cargo_src_install --path crates/openshell-driver-docker
