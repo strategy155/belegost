@@ -11,6 +11,16 @@ RUST_MIN_VER="1.95.0"
 # layout, cf. ::gentoo's helix/uv/ruff); regenerate: cargo vendor --locked.
 CRATES=""
 
+# Cedar policy fork, the only git-sourced dependency in the lock.
+CEDAR_REV="3cba25c85a1aca0cfb74f9a59426122c11c18280"
+CEDAR_URI="https://github.com/ai-openshell/cedar"
+declare -A GIT_CRATES=(
+	[cedar-policy]="${CEDAR_URI};${CEDAR_REV};cedar-%commit%/cedar-policy"
+	[cedar-policy-core]="${CEDAR_URI};${CEDAR_REV};cedar-%commit%/cedar-policy-core"
+	[cedar-policy-formatter]="${CEDAR_URI};${CEDAR_REV};cedar-%commit%/cedar-policy-formatter"
+	[cedar-policy-symcc]="${CEDAR_URI};${CEDAR_REV};cedar-%commit%/cedar-policy-symcc"
+)
+
 inherit cargo shell-completion
 
 DESCRIPTION="Safe, private runtime for autonomous AI agents"
