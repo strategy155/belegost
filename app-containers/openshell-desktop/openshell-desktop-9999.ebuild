@@ -4,7 +4,7 @@
 EAPI=8
 
 EGIT_REPO_URI="https://github.com/ai-openshell/desktop.git"
-RUST_MIN_VER="1.94.0"
+RUST_MIN_VER="1.95.0"
 
 inherit cargo git-r3
 

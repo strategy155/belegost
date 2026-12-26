@@ -8,7 +8,7 @@ EAPI=8
 # driver-launch) is unchanged between core v0.1.13 and v0.1.14-pre.2,
 # so the drivers pair with both gateways.
 OPENSHELL_DESKTOP_TAG="v0.1.14-pre.2"
-RUST_MIN_VER="1.94.0"
+RUST_MIN_VER="1.95.0"
 
 # crates.io deps vendored at the tag (menegroth workflow, cf.
 # openshell-0.1.7 and zed/gentoo-crate-dist for the same flow);
