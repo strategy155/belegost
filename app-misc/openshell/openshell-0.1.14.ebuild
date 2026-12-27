@@ -3,9 +3,6 @@
 
 EAPI=8
 
-# Upstream tag v0.1.14-pre.2; Gentoo PV uses _pre2 (tag name differs).
-MY_TAG="v0.1.14-pre.2"
-
 RUST_MIN_VER="1.95.0"
 # Deps vendored in the SRC_URI tarball (cargo_home/gentoo
 # layout, cf. ::gentoo's helix/uv/ruff); regenerate: cargo vendor --locked.
@@ -27,7 +24,7 @@ DESCRIPTION="Safe, private runtime for autonomous AI agents"
 HOMEPAGE="https://docs.nvidia.com/openshell/ https://github.com/ai-openshell/openshell"
 
 SRC_URI="
-	https://github.com/ai-openshell/openshell/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.tar.gz
+	https://github.com/ai-openshell/openshell/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/strategy155/menegroth/releases/download/openshell-${PV}/openshell-${PV}-crates.tar.xz
 	${CARGO_CRATE_URIS}
 "
@@ -40,7 +37,7 @@ LICENSE="0BSD Apache-2.0 Boost-1.0 BSD BSD-2 BZIP2 CC0-1.0 CDLA-Permissive-2.0 I
 SLOT="0"
 KEYWORDS="~amd64"
 
-S="${WORKDIR}/openshell-0.1.14-pre.2"
+S="${WORKDIR}/openshell-${PV}"
 
 # z3-sys links system Z3 via pkg-config; aws-lc-sys needs cmake; the build
 # honours PROTOC since v0.1.5 (cf. app-misc/anki for the same pattern).
@@ -63,7 +60,7 @@ pkg_setup() {
 src_prepare() {
 	# Stamp the version as upstream's CI does: tag archives carry the
 	# 0.0.0 placeholder and CARGO_PKG_VERSION is what binaries report.
-	sed -i "s/^version = \"0.0.0\"$/version = \"0.1.14\"/" Cargo.toml || die
+	sed -i "s/^version = \"0.0.0\"$/version = \"${PV}\"/" Cargo.toml || die
 	default
 }
 
