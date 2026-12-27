@@ -29,6 +29,7 @@ HOMEPAGE="https://docs.nvidia.com/openshell/ https://github.com/ai-openshell/ope
 SRC_URI="
 	https://github.com/ai-openshell/openshell/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.tar.gz
 	https://github.com/strategy155/menegroth/releases/download/openshell-${PV}/openshell-${PV}-crates.tar.xz
+	${CARGO_CRATE_URIS}
 "
 
 # Apache-2.0 upstream; aggregate covers the vendored dep tree. Rare tokens
