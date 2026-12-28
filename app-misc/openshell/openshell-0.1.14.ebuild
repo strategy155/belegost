@@ -98,6 +98,20 @@ src_install() {
 }
 
 pkg_postinst() {
+	if ! systemd_is_booted && has_version sys-auth/elogind; then
+		if ! grep -rq '^DelegateSessionCgroups=yes' \
+			"${EROOT}"/etc/elogind/logind.conf \
+			"${EROOT}"/etc/elogind/logind.conf.d/ 2>/dev/null; then
+			ewarn "Sandbox creation will fail with a cgroup permission"
+			ewarn "error unless resource limits are disabled. On OpenRC"
+			ewarn "hosts with elogind, enable per-session cgroup delegation:"
+			ewarn "  /etc/elogind/logind.conf.d/20-delegate.conf:"
+			ewarn "    [Login]"
+			ewarn "    DelegateSessionCgroups=yes"
+			ewarn "  then: loginctl reload && re-login"
+			ewarn "See logind.conf(5) for details."
+		fi
+	fi
 	elog "Gateway user service: rc-update --user add openshell-gateway default"
 	elog "                 and: rc-service --user openshell-gateway start"
 	elog "The service runs preflight + generate-certs before start (mirroring"
