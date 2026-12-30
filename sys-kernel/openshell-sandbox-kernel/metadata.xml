@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>mark.sobolev@cscs.ch</email>
+		<name>Mark Sobolev</name>
+	</maintainer>
+	<longdescription lang="en">
+		The OpenShell microVM guest kernel ("linux-lts"): vanilla
+		kernel.org Linux built from ai-openshell/sandbox-kernels kconfig
+		fragments for libkrun-based sandboxes. Source-built equivalent
+		of quay.io/ai-openshell/sandbox-kernel; installs the bzImage as
+		/usr/lib/openshell/vm-kernel, the kernel_path consumed by the
+		openshell VM driver.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/ai-openshell/sandbox-kernels/issues</bugs-to>
+		<doc>https://docs.nvidia.com/openshell/</doc>
+		<remote-id type="github">ai-openshell/sandbox-kernels</remote-id>
+	</upstream>
+</pkgmetadata>
