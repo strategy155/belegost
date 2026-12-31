@@ -11,12 +11,13 @@ inherit toolchain-funcs
 DESCRIPTION="OpenShell microVM guest kernel built from sandbox-kernels kconfig fragments"
 HOMEPAGE="https://github.com/ai-openshell/sandbox-kernels"
 SRC_URI="
-	https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${PV}.tar.xz
+	https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${PV%.*}.tar.xz
+	https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-${PV}.xz
 	https://github.com/ai-openshell/sandbox-kernels/archive/${OPENSHELL_KERNEL_COMMIT}.tar.gz
 		-> sandbox-kernels-${OPENSHELL_KERNEL_COMMIT}.gh.tar.gz
 "
 
-S="${WORKDIR}/linux-${PV}"
+S="${WORKDIR}/linux-${PV%.*}"
 FRAGDIR="${WORKDIR}/sandbox-kernels-${OPENSHELL_KERNEL_COMMIT}/linux"
 
 # Kernel + fragments
@@ -48,6 +49,11 @@ kmake() {
 		OBJCOPY="$(tc-getOBJCOPY)" STRIP="$(tc-getSTRIP)" \
 		KBUILD_BUILD_USER=openshell KBUILD_BUILD_HOST=gentoo \
 		"$@"
+}
+
+src_prepare() {
+	eapply "${WORKDIR}"/patch-${PV}
+	eapply_user
 }
 
 src_configure() {
