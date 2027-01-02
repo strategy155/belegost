@@ -1,0 +1,4 @@
+# readonly config by default (needs --config); full protection can be achieved with a locked kubeconfig
+read_only = true
+disabled_tools = ["configuration_view"]
+denied_resources = [{ version = "v1", kind = "Secret" }]
